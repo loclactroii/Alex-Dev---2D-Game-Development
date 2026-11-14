@@ -320,7 +320,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -55.627808, y: -10.159729}
+  m_AnchoredPosition: {x: -55.62787, y: -10.159729}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &57857603
@@ -2428,6 +2428,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9e28d1c874b49c49a0334565d3cff9a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  basicAttackScale:
+    physical: 1
+    elemental: 1
+    chillDuration: 3
+    chillSlowMultiplier: 0.2
+    burnDuration: 3
+    burnDamageScale: 1
+    shockDuration: 3
+    shockDamageScale: 1
+    shockCharge: 0.4
   targetCheck: {fileID: 1361361242}
   targetCheckRadius: 1
   whatIsTarget:
@@ -2482,7 +2492,7 @@ MonoBehaviour:
       baseValue: 0
       modifiers: []
     lightningDamage:
-      baseValue: 0
+      baseValue: 20
       modifiers: []
   defense:
     armor:
@@ -66445,8 +66455,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1216191052}
-  - {fileID: 1077069544}
   - {fileID: 1058206175}
+  - {fileID: 1077069544}
   - {fileID: 1311152}
   - {fileID: 131995099}
   m_Father: {fileID: 1821929644}

@@ -5,6 +5,8 @@ public class Entity_Combat : MonoBehaviour
     private Entity_VFX vfx;
     private Entity_Stats stats;
 
+    public DamageScaleData basicAttackScale;
+
     [Header("Target detection")]
     [SerializeField] private Transform targetCheck;
     [SerializeField] private float targetCheckRadius = 1;
@@ -33,15 +35,20 @@ public class Entity_Combat : MonoBehaviour
             if (damegable == null)
                 continue; // skip this target, go to the next target
 
+            ElementalEffectData effectData = new ElementalEffectData(stats, basicAttackScale);
+
             float elementalDamage = stats.GetElementalDamage(out ElementType element, .6f);
             float damage = stats.GetPhysicalDamage(out bool isCrit);
 
             bool targetGotHit = damegable.TakeDamage(damage, elementalDamage, element, transform);
 
             if (element != ElementType.None)
-            {
-                ApplyStatusEffect(target.transform, element);
-            }
+                target.GetComponent<Entity_StatusHandlers>().ApplyStatusEffect(element, effectData);
+
+            //if (element != ElementType.None)
+            //{
+            //    ApplyStatusEffect(target.transform, element);
+            //}
 
             if (targetGotHit)
             {
@@ -49,33 +56,6 @@ public class Entity_Combat : MonoBehaviour
                 vfx.CreateOnHitVFX(target.transform, isCrit);
             }
         }
-    }
-
-    public void ApplyStatusEffect(Transform target, ElementType element, float scaleFactor = 1)
-    {
-        Entity_StatusHandlers statusHandlers = target.GetComponent<Entity_StatusHandlers>();
-        if (statusHandlers == null)
-            return;
-
-        if (element == ElementType.Ice && statusHandlers.CanBeApplied(ElementType.Ice))
-        {
-            statusHandlers.ApplyChillEffect(defaultDuration, chillSlowMultiplier);
-        }
-
-        if (element == ElementType.Fire && statusHandlers.CanBeApplied(ElementType.Fire))
-        {
-            scaleFactor = fireScale;
-            float fireDamage = stats.offense.fireDamage.GetValue();
-            statusHandlers.ApplyBurnEffect(defaultDuration, fireDamage);
-        }
-
-        if(element == ElementType.Lightning && statusHandlers.CanBeApplied(ElementType.Lightning))
-        {
-            scaleFactor = lightningScale;
-            float lightningDamage = stats.offense.lightningDamage.GetValue();
-            statusHandlers.ApplyElectrifyEffect(defaultDuration, lightningDamage, electrifyChargeBuildUp);
-        }
-
     }
 
     protected Collider2D[] GetDetectedColliers()

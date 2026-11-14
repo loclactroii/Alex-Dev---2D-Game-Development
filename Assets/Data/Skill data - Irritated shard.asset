@@ -18,6 +18,16 @@ MonoBehaviour:
   upgradeData:
     upgradeType: 7
     cooldown: 4
+    damageScale:
+      physical: 1
+      elemental: 1
+      chillDuration: 3
+      chillMultiplier: 0.2
+      burnDuration: 3
+      burnDamageScale: 1
+      shockDuration: 3
+      shockDamageScale: 1
+      shockCharge: 0.4
   displayName: Irritated shard
   description: Shard will fly toward a closest enemy.
   icon: {fileID: -1471864959, guid: a4d1a735179565e479251253b16526d2, type: 3}
