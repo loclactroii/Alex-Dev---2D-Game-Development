@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Skill_Base : MonoBehaviour
 {
+    public Player_SkillManager skillManager { get; private set; }
+
     public Player player { get; private set; }
 
     public DamageScaleData damageScaleData { get; private set; }
@@ -14,6 +16,7 @@ public class Skill_Base : MonoBehaviour
 
     public virtual void Awake()
     {
+        skillManager = GetComponentInParent<Player_SkillManager>();
         player = GetComponentInParent<Player>();
         lastTimeUsed = lastTimeUsed - cooldown;
     }

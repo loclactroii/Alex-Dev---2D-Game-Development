@@ -320,7 +320,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -55.62787, y: -10.159729}
+  m_AnchoredPosition: {x: -55.62787, y: -10.159714}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &57857603
@@ -2569,7 +2569,7 @@ MonoBehaviour:
   critHitVfx: {fileID: 7854975265353097095, guid: e110c7922ef1f9c4098d1b44f8fe3d51, type: 3}
   chillVfx: {r: 0, g: 1, b: 1, a: 1}
   burnVfx: {r: 1, g: 0, b: 0, a: 1}
-  electrifyVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  shockVfx: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   imageEchoInterval: 0.08
   imageEchoPrefab: {fileID: 3453799186662821291, guid: 9b566cf4fadeecd439b3ad677705703d, type: 3}
 --- !u!1 &289414339
@@ -4228,9 +4228,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   neededNodes:
   - {fileID: 1912504087}
+  - {fileID: 1216191054}
   conflictNodes:
   - {fileID: 2077792765}
-  - {fileID: 743572743}
   isUnlocked: 0
   isLocked: 0
   skillData: {fileID: 11400000, guid: d1b81aef9ad9b9744881c5f9b4516c86, type: 2}
@@ -66455,8 +66455,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1216191052}
-  - {fileID: 1058206175}
   - {fileID: 1077069544}
+  - {fileID: 1058206175}
   - {fileID: 1311152}
   - {fileID: 131995099}
   m_Father: {fileID: 1821929644}
@@ -71614,10 +71614,10 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1912504089}
-  - {fileID: 106400690}
   - {fileID: 540259120}
   - {fileID: 2077792767}
   - {fileID: 743572741}
+  - {fileID: 106400690}
   m_Father: {fileID: 1821929644}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}

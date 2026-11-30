@@ -37,10 +37,27 @@ public class SkillObject_Shard : SkillObject_Base
         Invoke(nameof(Explode), shardManager.GetDetonateTime());
     }
 
+    public void SetupShard(Skill_Shard  shardManager, float detonationTime, bool canMove, float shardSpeed)
+    {
+        this.shardManager = shardManager;
+
+        playerStats = shardManager.player.stats;
+        damageScaleData = shardManager.damageScaleData;
+
+        Invoke(nameof(Explode), shardManager.GetDetonateTime());
+
+        if(canMove)
+        {
+            MoveTowardsClosestTarget(shardSpeed);
+        }
+    }
+
     public void Explode()
     {
         DamageEnemiesInRadius(transform, checkRadius);
-        Instantiate(vfxPrefab, transform.position, Quaternion.identity);
+
+        GameObject vfx = Instantiate(vfxPrefab, transform.position, Quaternion.identity);
+        vfx.GetComponentInChildren<SpriteRenderer>().color = shardManager.player.vfx.GetElementColor(usedElement);
 
         OnExplode?.Invoke();
         Destroy(gameObject);

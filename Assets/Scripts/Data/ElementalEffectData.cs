@@ -16,6 +16,8 @@ public class ElementalEffectData
 
     public ElementalEffectData(Entity_Stats entityStats, DamageScaleData damageScale)
     {
+        Debug.Log(damageScale);
+
         chillDuration = damageScale.chillDuration;
         chillSlowMultiplier = damageScale.chillSlowMultiplier;
 

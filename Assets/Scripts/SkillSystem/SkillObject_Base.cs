@@ -8,6 +8,7 @@ public class SkillObject_Base : MonoBehaviour
 
     protected Entity_Stats playerStats;
     protected DamageScaleData damageScaleData;
+    protected ElementType usedElement;
 
     protected void DamageEnemiesInRadius(Transform t, float radius)
     {
@@ -27,6 +28,8 @@ public class SkillObject_Base : MonoBehaviour
 
             if (element != ElementType.None)
                 target.GetComponent<Entity_StatusHandlers>().ApplyStatusEffect(element, effectData);
+
+            usedElement = element;
         }
     }
 
