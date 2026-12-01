@@ -19,15 +19,17 @@ public class SkillObject_Base : MonoBehaviour
             if (damagable == null)
                 continue;
 
-            ElementalEffectData effectData = new ElementalEffectData(playerStats, damageScaleData);
+            AttackData attackData = playerStats.GetAttackData(damageScaleData);
+            Entity_StatusHandlers statusHandlers = target.GetComponent<Entity_StatusHandlers>();
 
-            float physDamage = playerStats.GetPhysicalDamage(out bool isCrit, damageScaleData.physical);
-            float elemDamage = playerStats.GetElementalDamage(out ElementType element, damageScaleData.elemental);
+            float physDamage = attackData.physicalDamage;
+            float elemDamage = attackData.elementalDamage;
+            ElementType element = attackData.element;
 
             damagable.TakeDamage(1, 1, ElementType.None, transform);
 
             if (element != ElementType.None)
-                target.GetComponent<Entity_StatusHandlers>().ApplyStatusEffect(element, effectData);
+                statusHandlers.ApplyStatusEffect(element,attackData.effectData);
 
             usedElement = element;
         }

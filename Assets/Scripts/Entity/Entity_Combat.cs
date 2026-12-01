@@ -12,14 +12,6 @@ public class Entity_Combat : MonoBehaviour
     [SerializeField] private float targetCheckRadius = 1;
     [SerializeField] private LayerMask whatIsTarget;
 
-    [Header("Status effect details")]
-    [SerializeField] private float defaultDuration = 3;
-    [SerializeField] private float chillSlowMultiplier = .2f;
-    [SerializeField] private float electrifyChargeBuildUp = .4f;
-    [Space]
-    [SerializeField] private float fireScale = .8f;
-    [SerializeField] private float lightningScale = 2.5f;
-
     private void Awake()
     {
         vfx = GetComponent<Entity_VFX>();
@@ -35,23 +27,20 @@ public class Entity_Combat : MonoBehaviour
             if (damegable == null)
                 continue; // skip this target, go to the next target
 
-            ElementalEffectData effectData = new ElementalEffectData(stats, basicAttackScale);
+            AttackData attackData = stats.GetAttackData(basicAttackScale);
+            Entity_StatusHandlers statusHandlers = target.GetComponent<Entity_StatusHandlers>();
 
-            float elementalDamage = stats.GetElementalDamage(out ElementType element, .6f);
-            float damage = stats.GetPhysicalDamage(out bool isCrit);
+            float elementalDamage = attackData.elementalDamage;
+            float physDamage = attackData.physicalDamage;
+            ElementType element = attackData.element;
 
-            bool targetGotHit = damegable.TakeDamage(damage, elementalDamage, element, transform);
+            bool targetGotHit = damegable.TakeDamage(physDamage, elementalDamage, element, transform);
 
             if (element != ElementType.None)
-                target.GetComponent<Entity_StatusHandlers>().ApplyStatusEffect(element, effectData);
-
-            //if (element != ElementType.None)
-            //{
-            //    ApplyStatusEffect(target.transform, element);
-            //}
+                statusHandlers?.ApplyStatusEffect(element, attackData.effectData);
 
             if (targetGotHit)
-               vfx.CreateOnHitVFX(target.transform, isCrit, element);
+               vfx.CreateOnHitVFX(target.transform,attackData.isCrit, element);
         }
     }
 
