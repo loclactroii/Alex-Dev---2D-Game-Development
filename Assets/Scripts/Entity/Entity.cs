@@ -42,7 +42,6 @@ public class Entity : MonoBehaviour
     {
     }
 
-
     protected virtual void Update()
     {
         HandleCollisionDetection();
